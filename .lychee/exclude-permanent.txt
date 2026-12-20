@@ -13,3 +13,7 @@ cl.sd.tmu.ac.jp
 
 # The Gunosy Wantedly article has been removed and returns 404.
 www.wantedly.com/companies/gunosy/post_articles/181818
+
+# The shunk031/dotfiles repository was made private (2026-12), so its links
+# in the chezmoi dotfiles post return 404 to anonymous checks.
+github.com/shunk031/dotfiles
