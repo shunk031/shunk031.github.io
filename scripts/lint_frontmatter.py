@@ -12,6 +12,9 @@ Checks:
       distinct taxonomy term and generates a separate (wrong) term page.
   (c) Partial publication poster registrations. The local PDF, canonical tag,
       URL, and dedicated thumbnail form one atomic Projects gallery contract.
+  (d) Publication bundles without a featured image. The publication list and
+      cards show `featured.*` as the thumbnail, and a missing file silently
+      renders an entry with no image.
 
 Usage:
     python scripts/lint_frontmatter.py [--content-dir content]
@@ -33,6 +36,7 @@ FRONTMATTER_LIST_FIELDS = ("tags", "categories")
 POSTER_TAG = "Posters"
 POSTER_PDF = "poster.pdf"
 POSTER_THUMBNAIL = "poster-thumbnail.webp"
+FEATURED_IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp")
 
 # Pre-existing tag/category casing variants that predate this lint. They are
 # reported as warnings (not build failures) until a dedicated content-cleanup
@@ -157,6 +161,26 @@ def find_poster_registration_violations(content_dir: pathlib.Path) -> list[str]:
     return violations
 
 
+def find_missing_featured_images(content_dir: pathlib.Path) -> list[str]:
+    publication_dir = content_dir / "publication"
+    if not publication_dir.is_dir():
+        return []
+
+    violations: list[str] = []
+    for index_path in sorted(publication_dir.glob("*/index.md")):
+        bundle_dir = index_path.parent
+        has_featured = any(
+            path.is_file() and path.suffix.lower() in FEATURED_IMAGE_SUFFIXES
+            for path in bundle_dir.glob("featured.*")
+        )
+        if not has_featured:
+            violations.append(
+                f"{index_path}: publication requires a featured image "
+                f"(featured{{{','.join(FEATURED_IMAGE_SUFFIXES)}}})"
+            )
+    return violations
+
+
 def main() -> int:
     args = parse_args()
 
@@ -192,6 +216,7 @@ def main() -> int:
                     violations.append(line)
 
     violations.extend(find_poster_registration_violations(args.content_dir))
+    violations.extend(find_missing_featured_images(args.content_dir))
 
     if warnings:
         print("Known pre-existing casing issues (reported, not failing the build):")
