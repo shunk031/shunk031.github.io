@@ -4,7 +4,7 @@
 title: "A11y-Compressor: A Framework for Enhancing the Efficiency of GUI Agent Observations through Visual Context Reconstruction and Redundancy Reduction"
 authors: ["Michito Takeshita", "Takuro Kawada", "Takumi Ohashi", "Shunsuke Kitada", "Hitoshi Iyatomi"]
 date: 2026-05-01T00:00:00+09:00
-doi: ""
+doi: "10.18653/v1/2026.acl-srw.50"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: 2026-05-01T00:00:00+09:00
@@ -49,7 +49,7 @@ links:
   icon_pack: ai
   icon: arxiv
 
-url_pdf:
+url_pdf: https://aclanthology.org/2026.acl-srw.50.pdf
 url_code:
 url_dataset:
 url_poster: publication/takeshita2026a11ycompressor/poster.pdf
