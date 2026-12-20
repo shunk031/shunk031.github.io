@@ -126,7 +126,7 @@ Platform-specific configuration separates OS-specific logic, allowing each to be
 
 #### The `home/` directory: chezmoi Templates and dotfiles
 
-These are the actual dotfiles under chezmoi management. They follow chezmoi's unique file naming conventions [(`dot_` prefix etc.)](https://www.chezmoi.io/user-guide/frequently-asked-questions/design/#why-does-chezmoi-use-weird-filenames) and utilize template functionality. This repository specifies `home` as the source directory using the [.chezmoiroot](https://www.chezmoi.io/user-guide/advanced/customize-your-source-directory/) file[^2].
+These are the actual dotfiles under chezmoi management. They follow chezmoi's unique file naming conventions [(`dot_` prefix etc.)](https://www.chezmoi.io/faq/design/#why-does-chezmoi-use-weird-filenames) and utilize template functionality. This repository specifies `home` as the source directory using the [.chezmoiroot](https://www.chezmoi.io/user-guide/advanced/customize-your-source-directory/) file[^2].
 
 - [`home/dot_zshrc`](https://github.com/shunk031/dotfiles/blob/main/home/dot_zshrc): deployed as `~/.zshrc`
 - [`home/dot_config/git/config.tmpl`](https://github.com/shunk031/dotfiles/blob/main/home/dot_config/git/config.tmpl): chezmoi template deployed as `~/.config/git/config`

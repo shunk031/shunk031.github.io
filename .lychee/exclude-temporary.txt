@@ -55,7 +55,3 @@ x.com/shunk031
 ^https://ccse\.jp/2019/$
 # Tsukuba DC1 reference currently refuses connections.
 ^http://www\.mibel\.cs\.tsukuba\.ac\.jp/~ceekz/dc1/$
-
-# chezmoi FAQ design page returns 404 in CI since 2026-12 (other chezmoi.io
-# pages still pass). Weekly prune will restore it if the page comes back.
-https://www.chezmoi.io/user-guide/frequently-asked-questions/design/
