@@ -100,6 +100,7 @@ def test_poster_registration_passes_when_all_assets_and_frontmatter_exist(
     )
     (publication_dir / "poster.pdf").write_bytes(b"%PDF-1.7\n")
     (publication_dir / "poster-thumbnail.webp").write_bytes(b"WEBP")
+    (publication_dir / "featured.png").write_bytes(b"PNG")
 
     result = run_lint(tmp_path)
 
@@ -173,3 +174,33 @@ def test_poster_pdf_requires_publication_frontmatter(tmp_path: Path) -> None:
 
     assert result.returncode == 1
     assert "poster.pdf requires publication index.md" in result.stdout
+
+
+def test_publication_requires_featured_image(tmp_path: Path) -> None:
+    write_post(
+        tmp_path / "publication" / "sample2026conf" / "index.md",
+        'title: "Sample"\ntags: []',
+    )
+
+    result = run_lint(tmp_path)
+
+    assert result.returncode == 1
+    assert "publication requires a featured image" in result.stdout
+
+
+def test_publication_featured_image_accepts_jpg(tmp_path: Path) -> None:
+    publication_dir = tmp_path / "publication" / "sample2026conf"
+    write_post(publication_dir / "index.md", 'title: "Sample"\ntags: []')
+    (publication_dir / "featured.jpg").write_bytes(b"JPG")
+
+    result = run_lint(tmp_path)
+
+    assert result.returncode == 0, result.stdout
+
+
+def test_featured_image_is_not_required_outside_publications(tmp_path: Path) -> None:
+    write_post(tmp_path / "post" / "a" / "index.md", 'title: "A"\ntags: []')
+
+    result = run_lint(tmp_path)
+
+    assert result.returncode == 0, result.stdout
