@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Stanislav Frolov | shunk031.me</title>
+    <link>https://shunk031.me/authors/stanislav-frolov/</link>
+      <atom:link href="https://shunk031.me/authors/stanislav-frolov/index.xml" rel="self" type="application/rss+xml" />
+    <description>Stanislav Frolov</description>
+    <generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Thu, 22 Oct 2026 00:00:00 +0900</lastBuildDate>
+    <image>
+      <url>https://shunk031.me/media/sharing.png</url>
+      <title>Stanislav Frolov</title>
+      <link>https://shunk031.me/authors/stanislav-frolov/</link>
+    </image>
+    
+    <item>
+      <title>Where Did the Light Come From? Diagnosing Cast-Shadow Reasoning in VLMs and Borrowing the Missing Shadow Prior from Image Generation Models</title>
+      <link>https://shunk031.me/publication/morita2027shadow/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0900</pubDate>
+      <guid>https://shunk031.me/publication/morita2027shadow/</guid>
+      <description>&lt;div class=&#34;blogcard&#34;&gt;
+    &lt;iframe class=&#34;hatenablogcard&#34; style=&#34;width:100%;height:155px;max-width:500px;border:0;&#34; title=&#34;Blog card&#34;
+        src=&#34;https://hatenablog-parts.com/embed?url=https%3A%2F%2Farxiv.org%2Fabs%2F2610.30740&#34; width=&#34;300&#34; height=&#34;150&#34;&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+</description>
+    </item>
+    
+  </channel>
+</rss>
